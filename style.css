@@ -1,0 +1,318 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   VARIÁVEIS (DESIGN SYSTEM)
+========================= */
+:root {
+  --bg: #f5f7fb;
+  --bg-card: #ffffff;
+  --text: #1f2933;
+  --text-muted: #6b7280;
+
+  --primary: #6366f1;     /* roxo tech */
+  --secondary: #2563eb;   /* azul */
+  --dark: #111827;
+
+  --radius: 14px;
+  --shadow: 0 20px 40px rgba(0,0,0,0.08);
+  --transition: 0.25s ease;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  text-align: center;
+  padding: 60px 20px 40px;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+header p {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+#toggle-theme {
+  margin-top: 20px;
+}
+
+/* =========================
+   CONTAINER / GRID
+========================= */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid #e5e7eb;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  transition: transform var(--transition),
+              box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+}
+
+/* =========================
+   TÍTULOS DOS CARDS
+========================= */
+.card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.card i {
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+/* =========================
+   TEXTO
+========================= */
+.card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* =========================
+   BOTÕES (PADRÃO MODERNO)
+========================= */
+a,
+button {
+  font-family: inherit;
+}
+
+.btn1,
+.btn2,
+.botao-fim {
+  margin-top: auto;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 22px;
+  border-radius: 999px;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+
+  transition: background var(--transition),
+              transform var(--transition),
+              box-shadow var(--transition);
+}
+
+/* Variações */
+.btn1 {
+  background: var(--primary);
+}
+
+.btn2 {
+  background: var(--secondary);
+}
+
+.botao-fim {
+  background: var(--dark);
+}
+
+/* Hover elegante */
+.btn1:hover,
+.btn2:hover,
+.botao-fim:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+input,
+textarea {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+.dark-mode {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.dark-mode header p {
+  color: #9ca3af;
+}
+
+.dark-mode .card {
+  background: #020617;
+  border-color: #1f2937;
+}
+
+.dark-mode .card p {
+  color: #9ca3af;
+}
+
+.dark-mode .card i {
+  color: #a5b4fc;
+}
+
+/* =========================
+   INSTAGRAM FLOAT (FINAL)
+========================= */
+.instagram-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  width: 54px;
+  height: 54px;
+
+  border-radius: 50%;
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none !important;
+  border: none;
+  outline: none;
+
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  transition: transform 0.25s ease;
+
+  line-height: normal;
+  font-size: 0; /* 🔥 remove qualquer resíduo */
+}
+
+.instagram-float i {
+  font-size: 22px;
+  line-height: 1;
+  display: block;
+}
+
+.instagram-float::before,
+.instagram-float::after {
+  content: none !important; /* 🔥 mata qualquer traço fantasma */
+}
+
+.instagram-float:hover {
+  transform: scale(1.1);
+}
+
+
+/* =========================
+   IMAGEM DE PERFIL
+========================= */
+.card img {
+  width: 180px;      /* 👈 CONTROLA O TAMANHO */
+  height: 180px;     /* 👈 mantém proporção */
+  object-fit: cover; /* corta certinho */
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+
+/* =========================
+   PÁGINAS INTERNAS
+========================= */
+.page-interna .card {
+  max-width: 600px;
+  margin: 80px auto;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+}
